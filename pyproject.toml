@@ -31,15 +31,48 @@ dependencies = [
   "einops",
 ]
 
+[project.optional-dependencies]
+api = [
+  "fastapi>=0.100.0",
+  "uvicorn[standard]>=0.23.0",
+  "requests>=2.31.0",
+]
+workflow = [
+  "fastapi>=0.100.0",
+  "uvicorn[standard]>=0.23.0",
+  "requests>=2.31.0",
+  "pillow>=10.0.0",
+]
+dev = [
+  "fastapi>=0.100.0",
+  "uvicorn[standard]>=0.23.0",
+  "requests>=2.31.0",
+  "pillow>=10.0.0",
+  "tomli>=2.0.0; python_version < '3.11'",
+]
+
 [project.urls]
 Homepage = "https://github.com/Qwen/Qwen3-TTS"
 Repository = "https://github.com/Qwen/Qwen3-TTS"
 
 [project.scripts]
 qwen-tts-demo = "qwen_tts.cli.demo:main"
+qwen-tts-api = "api_server:main"
+qwen-tts-workflow = "workflow_app:main"
+qwen-tts-check = "dev_check:main"
+qwen-tts-api-check = "test_api_client:main"
+qwen-tts-env-check = "test_installation:main"
 
 [tool.setuptools]
 packages = { find = { where = ["."] , include = ["qwen_tts*"] } }
+py-modules = [
+  "api_server",
+  "workflow_app",
+  "dev_check",
+  "test_api_client",
+  "test_installation",
+  "check_workflow_app",
+]
 include-package-data = true
 
 [tool.setuptools.package-data]

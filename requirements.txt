@@ -1,0 +1,29 @@
+# Core runtime
+qwen-tts>=0.0.5
+torch>=2.0.0
+transformers>=4.30.0
+
+# Web UI and workflow app
+gradio>=4.0.0
+requests>=2.31.0
+pillow>=10.0.0
+pytz>=2023.3
+
+# HTTP API server
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# Audio processing
+soundfile>=0.12.1
+
+# Model download helpers
+modelscope>=1.10.0
+# huggingface-hub>=0.20.0
+
+# Utilities
+numpy>=1.24.0
+tqdm>=4.65.0
+tomli>=2.0.0; python_version < "3.11"
+
+# Optional GPU memory/performance optimization. This requires local compilation.
+# flash-attn>=2.0.0

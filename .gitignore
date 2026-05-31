@@ -20,5 +20,17 @@ wheels/
 *.egg
 .idea/
 .vscode/
+.DS_Store
+Thumbs.db
 venv/
 env/
+.env
+.env.*
+!.env.example
+outputs/
+models/
+previews/
+*.wav
+*.mp4
+*.srt
+*.log
